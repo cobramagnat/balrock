@@ -13,6 +13,7 @@ TEXT = {
     'prepare': local('Koosta päringu mustand', 'Prepare enquiry draft', 'Подготовить черновик'),
     'copy_fallback': local('Tekst on valitud. Kopeeri see klaviatuuri või seadme menüü abil.', 'The text is selected. Copy it using your keyboard or device menu.', 'Текст выделен. Скопируйте его с клавиатуры или через меню устройства.'),
     'service_details': local('Tööde kirjeldus', 'Scope of services', 'Виды работ'),
+    'carousel_swipe_hint': local('Sirvi töid küljele libistades', 'Swipe sideways to browse projects', 'Листайте работы влево и вправо'),
     'carousel_hint': local('Sirvi töid kerides', 'Scroll to browse projects', 'Прокрутите для просмотра работ'),
     'project_source': local('BalRocki fotoarhiiv', 'BalRock photo archive', 'Фотоархив BalRock'),
     'home': local('Avaleht', 'Home', 'Главная'),

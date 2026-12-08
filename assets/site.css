@@ -197,8 +197,6 @@ legend {font:700 1.8rem/1 var(--heading); padding:0 7px}
   .service-row {gap:8px; padding-block:20px}
   .section-head {margin-bottom:24px}
   .work-grid {gap:18px 12px}
-  .featured .work-card:last-child {grid-column:1/-1}
-  .featured .work-card:last-child .work-image {aspect-ratio:2}
   .work-meta h3 {font-size:1.6rem}
   .work-meta .eyebrow {font-size:.78rem}
   .timeline {grid-template-columns:1fr; gap:15px}
@@ -262,6 +260,7 @@ legend {font:700 1.8rem/1 var(--heading); padding:0 7px}
 }
 
 .featured.is-carousel .work-card {
+  animation: none;
   position: absolute;
   top: 8px;
   left: 50%;
@@ -291,20 +290,6 @@ legend {font:700 1.8rem/1 var(--heading); padding:0 7px}
 .featured.is-carousel [data-offset="2"] {transform: translateX(48%) translateZ(-280px) rotateY(-32deg)}
 .featured.is-carousel [aria-hidden=true] .view-photo {visibility: hidden}
 .featured.is-carousel :is([data-offset="-1"], [data-offset="1"]):hover {opacity: 1}
-
-@media (max-width: 620px) {
-  .project-carousel {
-    --card-width: 75%;
-    --stage-height: calc(49vw + 118px);
-    --scroll-length: clamp(270px, 38vh, 360px);
-  }
-  .project-carousel-pin {top: max(72px, calc((100svh - var(--stage-height)) / 2))}
-  .featured.is-carousel {perspective: 700px}
-  .featured.is-carousel .work-image img {height: 49vw}
-  .featured.is-carousel .work-meta {padding: 11px 12px 13px}
-  .featured.is-carousel [data-offset="-1"] {transform: translateX(-94%) translateZ(-115px) rotateY(25deg)}
-  .featured.is-carousel [data-offset="1"] {transform: translateX(-6%) translateZ(-115px) rotateY(-25deg)}
-}
 
 .compact-hero .page-hero-grid {grid-template-columns:minmax(0,1fr); min-height:0}
 .compact-hero .page-hero-copy {padding-block:clamp(30px,4.2vw,66px)}
@@ -336,9 +321,24 @@ html[lang=ru] .work-meta h2 {font-size:clamp(1.4rem,2.2vw,2.25rem)}
   .project-facts {font-size:.91rem}
   .carousel-hint {margin-top:-9px}
 }
-@media (prefers-reduced-motion:reduce) {
-  .featured {display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:12px}
-  .featured .work-card {flex:0 0 min(78%,390px); scroll-snap-align:start}
+.carousel-swipe-hint {display:none}
+
+@media (max-width:760px), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  .carousel-swipe-hint {display:block}
+  .home-projects .featured {
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    padding:4px 4px 14px;
+    scroll-padding-inline:4px;
+  }
+  .home-projects .featured .work-card {
+    flex:0 0 min(82%,390px);
+    min-width:0;
+    scroll-snap-align:start;
+  }
 }
 
 .interactive-hero {

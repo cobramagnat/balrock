@@ -119,6 +119,7 @@ class Page:
 <div class="proof"><div class="container proof-grid"><p>{self.t('years')}</p><p>{self.t('water_total')}</p><p>{self.t('markets')}</p></div></div>
 <section class="section container">{self.section_header(self.t('service_overview'))}{self.service_cards()}</section>
 <section class="section archive home-projects"><div class="container">{self.section_header(self.t('projects'), self.button('projects', 'all', 'ink'))}
+<p class="carousel-hint carousel-swipe-hint">{self.t('carousel_swipe_hint')}</p>
 <p class="carousel-hint" hidden>{self.t('carousel_hint')}</p>
 <div class="work-grid featured">{self.album(0, 'well-winter-cover', True)}{self.album(2)}{self.album(3, 'P10100661')}{self.album(1, 'well-forest-cover', True)}{self.album(4, 'Picture-2413')}</div></div></section>
 <section class="section container about-split"><figure class="about-image">

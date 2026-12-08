@@ -165,8 +165,26 @@ function initSectionReveals(signal) {
 
 function initProjectCarousel(signal) {
   const stage = document.querySelector('.work-grid.featured');
-  if (!stage || stage.children.length < 3 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  stage.previousElementSibling.hidden = false;
+  if (!stage || stage.children.length < 3) return;
+
+  const horizontal = matchMedia('(max-width: 760px), (pointer: coarse), (prefers-reduced-motion: reduce)');
+  let stopPinning;
+
+  function updateCarousel() {
+    stopPinning?.();
+    stopPinning = horizontal.matches ? undefined : pinProjectCarousel(stage);
+  }
+
+  horizontal.addEventListener('change', updateCarousel, { signal });
+  signal?.addEventListener('abort', () => stopPinning?.(), { once: true });
+  updateCarousel();
+}
+
+function pinProjectCarousel(stage) {
+  const hint = stage.previousElementSibling;
+  hint.hidden = false;
+  const controller = new AbortController();
+  const { signal } = controller;
 
   const cards = [...stage.children];
   const links = cards.map((card) => card.querySelector('[data-gallery]'));
@@ -185,7 +203,6 @@ function initProjectCarousel(signal) {
   let active = -1;
   let frame = 0;
   const last = cards.length - 1;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function show(index) {
     if (index === active) return;
@@ -224,7 +241,7 @@ function initProjectCarousel(signal) {
   function go(index) {
     const { start, travel } = range();
     const step = Math.max(0, Math.min(last, index));
-    window.scrollTo({ top: start + travel * step / last, behavior: motion.matches ? 'instant' : 'smooth' });
+    window.scrollTo({ top: start + travel * step / last, behavior: 'smooth' });
   }
 
   stage.addEventListener('click', (event) => {
@@ -233,18 +250,30 @@ function initProjectCarousel(signal) {
     event.preventDefault();
     event.stopPropagation();
     go(index);
-  }, { capture: true });
+  }, { capture: true, signal });
 
   carousel.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     go(active + (event.key === 'ArrowRight' ? 1 : -1));
-  });
+  }, { signal });
 
   window.addEventListener('scroll', scheduleScroll, { passive: true, signal });
   window.addEventListener('resize', scheduleScroll, { signal });
-  signal?.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true });
   fromScroll();
+
+  return () => {
+    controller.abort();
+    cancelAnimationFrame(frame);
+    hint.hidden = true;
+    stage.classList.remove('is-carousel');
+    cards.forEach((card, index) => {
+      card.removeAttribute('aria-hidden');
+      delete card.dataset.offset;
+      links[index].removeAttribute('tabindex');
+    });
+    carousel.replaceWith(stage);
+  };
 }
 
 initProjectCarousel();
